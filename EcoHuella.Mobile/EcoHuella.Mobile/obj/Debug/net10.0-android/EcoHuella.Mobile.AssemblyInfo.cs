@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EcoHuella.Mobile")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+715a48d15ef1744c0b043ec11e15b0cc68b0d707")]
 [assembly: System.Reflection.AssemblyProductAttribute("EcoHuella.Mobile")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EcoHuella.Mobile")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

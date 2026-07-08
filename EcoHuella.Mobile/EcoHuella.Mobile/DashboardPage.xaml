@@ -51,8 +51,8 @@
                            Margin="0,0,0,4"/>
                     
                     <Grid Grid.Row="2" ColumnDefinitions="Auto,Auto" Margin="0,0,0,12">
-                        <Label Grid.Column="0"
-                               Text="342"
+                        <Label x:Name="TotalCO2Label"
+                               Text="0"
                                FontSize="52"
                                FontAttributes="Bold"
                                TextColor="White"
@@ -105,14 +105,16 @@
 
                             <Grid ColumnDefinitions="24,*,60" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="4">
                                 <Label Grid.Row="0" Grid.Column="0" Text="🚗" FontSize="16" VerticalOptions="Center"/>
-                                <ProgressBar Grid.Row="0" Grid.Column="1"
-                                             Progress="0.6"
+                                <ProgressBar x:Name="TransporteBar"
+                                             Grid.Row="0" Grid.Column="1"
+                                             Progress="0.0"
                                              ProgressColor="#FFB300"
                                              BackgroundColor="#EEEEEE"
                                              HeightRequest="8"
                                              VerticalOptions="Center"/>
-                                <Label Grid.Row="0" Grid.Column="2"
-                                       Text="154 kg"
+                                <Label x:Name="TransporteLabel"
+                                       Grid.Row="0" Grid.Column="2"
+                                       Text="0 kg"
                                        FontSize="13"
                                        FontAttributes="Bold"
                                        TextColor="#333"
@@ -122,14 +124,16 @@
 
                             <Grid ColumnDefinitions="24,*,60" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="4">
                                 <Label Grid.Row="0" Grid.Column="0" Text="🥩" FontSize="16" VerticalOptions="Center"/>
-                                <ProgressBar Grid.Row="0" Grid.Column="1"
-                                             Progress="0.4"
+                                <ProgressBar x:Name="AlimentacionBar"
+                                             Grid.Row="0" Grid.Column="1"
+                                             Progress="0.0"
                                              ProgressColor="#4CAF50"
                                              BackgroundColor="#EEEEEE"
                                              HeightRequest="8"
                                              VerticalOptions="Center"/>
-                                <Label Grid.Row="0" Grid.Column="2"
-                                       Text="112 kg"
+                                <Label x:Name="AlimentacionLabel"
+                                       Grid.Row="0" Grid.Column="2"
+                                       Text="0 kg"
                                        FontSize="13"
                                        FontAttributes="Bold"
                                        TextColor="#333"
@@ -139,14 +143,16 @@
 
                             <Grid ColumnDefinitions="24,*,60" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="4">
                                 <Label Grid.Row="0" Grid.Column="0" Text="⚡" FontSize="16" VerticalOptions="Center"/>
-                                <ProgressBar Grid.Row="0" Grid.Column="1"
-                                             Progress="0.3"
+                                <ProgressBar x:Name="EnergiaBar"
+                                             Grid.Row="0" Grid.Column="1"
+                                             Progress="0.0"
                                              ProgressColor="#4CAF50"
                                              BackgroundColor="#EEEEEE"
                                              HeightRequest="8"
                                              VerticalOptions="Center"/>
-                                <Label Grid.Row="0" Grid.Column="2"
-                                       Text="76 kg"
+                                <Label x:Name="EnergiaLabel"
+                                       Grid.Row="0" Grid.Column="2"
+                                       Text="0 kg"
                                        FontSize="13"
                                        FontAttributes="Bold"
                                        TextColor="#333"
@@ -269,21 +275,33 @@
                 </VerticalStackLayout>
 
                 <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center" VerticalOptions="Center" Spacing="2">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnRegistroTapped"/>
+                    </VerticalStackLayout.GestureRecognizers>
                     <Label Text="✏️" FontSize="20" HorizontalOptions="Center"/>
                     <Label Text="Registro" FontSize="10" TextColor="#9E9E9E" HorizontalOptions="Center"/>
                 </VerticalStackLayout>
 
                 <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center" VerticalOptions="Center" Spacing="2">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnHuellaTapped"/>
+                    </VerticalStackLayout.GestureRecognizers>
                     <Label Text="📊" FontSize="20" HorizontalOptions="Center"/>
                     <Label Text="Huella" FontSize="10" TextColor="#9E9E9E" HorizontalOptions="Center"/>
                 </VerticalStackLayout>
 
                 <VerticalStackLayout Grid.Column="3" HorizontalOptions="Center" VerticalOptions="Center" Spacing="2">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnIATapped"/>
+                    </VerticalStackLayout.GestureRecognizers>
                     <Label Text="🤖" FontSize="20" HorizontalOptions="Center"/>
                     <Label Text="IA" FontSize="10" TextColor="#9E9E9E" HorizontalOptions="Center"/>
                 </VerticalStackLayout>
 
                 <VerticalStackLayout Grid.Column="4" HorizontalOptions="Center" VerticalOptions="Center" Spacing="2">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnPerfilTapped"/>
+                    </VerticalStackLayout.GestureRecognizers>
                     <Label Text="👤" FontSize="20" HorizontalOptions="Center"/>
                     <Label Text="Perfil" FontSize="10" TextColor="#9E9E9E" HorizontalOptions="Center"/>
                 </VerticalStackLayout>

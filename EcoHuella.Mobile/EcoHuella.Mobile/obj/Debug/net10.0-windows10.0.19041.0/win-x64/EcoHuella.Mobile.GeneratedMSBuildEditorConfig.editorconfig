@@ -15,7 +15,7 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property.EntryPointFilePath = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = EcoHuella.Mobile
-build_property.ProjectDir = C:\Users\Alexander\Downloads\EcoHuella.Mobile\EcoHuella.Mobile\
+build_property.ProjectDir = C:\Users\Alexander\Downloads\EcoHuella\EcoHuella.Mobile\EcoHuella.Mobile\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.CsWinRTAotOptimizerEnabled = true
@@ -29,7 +29,7 @@ build_property.CsWinRTUseWindowsUIXamlProjections = false
 build_property.EffectiveAnalysisLevelStyle = 10.0
 build_property.EnableCodeStyleSeverity = 
 
-[C:/Users/Alexander/Downloads/EcoHuella.Mobile/EcoHuella.Mobile/App.xaml]
+[C:/Users/Alexander/Downloads/EcoHuella/EcoHuella.Mobile/EcoHuella.Mobile/App.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = EcoHuella.Mobile.App.xaml
 build_metadata.AdditionalFiles.TargetPath = App.xaml
@@ -39,7 +39,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/Alexander/Downloads/EcoHuella.Mobile/EcoHuella.Mobile/AppShell.xaml]
+[C:/Users/Alexander/Downloads/EcoHuella/EcoHuella.Mobile/EcoHuella.Mobile/AppShell.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = EcoHuella.Mobile.AppShell.xaml
 build_metadata.AdditionalFiles.TargetPath = AppShell.xaml
@@ -49,7 +49,17 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/Alexander/Downloads/EcoHuella.Mobile/EcoHuella.Mobile/DashboardPage.xaml]
+[C:/Users/Alexander/Downloads/EcoHuella/EcoHuella.Mobile/EcoHuella.Mobile/CalculoHuellaPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = EcoHuella.Mobile.CalculoHuellaPage.xaml
+build_metadata.AdditionalFiles.TargetPath = CalculoHuellaPage.xaml
+build_metadata.AdditionalFiles.RelativePath = CalculoHuellaPage.xaml
+build_metadata.AdditionalFiles.Inflator = SourceGen
+build_metadata.AdditionalFiles.NoWarn = 
+build_metadata.AdditionalFiles.EnableDiagnostics = 
+build_metadata.AdditionalFiles.LineInfo = 
+
+[C:/Users/Alexander/Downloads/EcoHuella/EcoHuella.Mobile/EcoHuella.Mobile/DashboardPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = EcoHuella.Mobile.DashboardPage.xaml
 build_metadata.AdditionalFiles.TargetPath = DashboardPage.xaml
@@ -59,7 +69,17 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/Alexander/Downloads/EcoHuella.Mobile/EcoHuella.Mobile/MainPage.xaml]
+[C:/Users/Alexander/Downloads/EcoHuella/EcoHuella.Mobile/EcoHuella.Mobile/IAPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = EcoHuella.Mobile.IAPage.xaml
+build_metadata.AdditionalFiles.TargetPath = IAPage.xaml
+build_metadata.AdditionalFiles.RelativePath = IAPage.xaml
+build_metadata.AdditionalFiles.Inflator = SourceGen
+build_metadata.AdditionalFiles.NoWarn = 
+build_metadata.AdditionalFiles.EnableDiagnostics = 
+build_metadata.AdditionalFiles.LineInfo = 
+
+[C:/Users/Alexander/Downloads/EcoHuella/EcoHuella.Mobile/EcoHuella.Mobile/MainPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = EcoHuella.Mobile.MainPage.xaml
 build_metadata.AdditionalFiles.TargetPath = MainPage.xaml
@@ -69,7 +89,27 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/Alexander/Downloads/EcoHuella.Mobile/EcoHuella.Mobile/Resources/Styles/Colors.xaml]
+[C:/Users/Alexander/Downloads/EcoHuella/EcoHuella.Mobile/EcoHuella.Mobile/PerfilPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = EcoHuella.Mobile.PerfilPage.xaml
+build_metadata.AdditionalFiles.TargetPath = PerfilPage.xaml
+build_metadata.AdditionalFiles.RelativePath = PerfilPage.xaml
+build_metadata.AdditionalFiles.Inflator = SourceGen
+build_metadata.AdditionalFiles.NoWarn = 
+build_metadata.AdditionalFiles.EnableDiagnostics = 
+build_metadata.AdditionalFiles.LineInfo = 
+
+[C:/Users/Alexander/Downloads/EcoHuella/EcoHuella.Mobile/EcoHuella.Mobile/RegistrarHabitoPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = EcoHuella.Mobile.RegistrarHabitoPage.xaml
+build_metadata.AdditionalFiles.TargetPath = RegistrarHabitoPage.xaml
+build_metadata.AdditionalFiles.RelativePath = RegistrarHabitoPage.xaml
+build_metadata.AdditionalFiles.Inflator = SourceGen
+build_metadata.AdditionalFiles.NoWarn = 
+build_metadata.AdditionalFiles.EnableDiagnostics = 
+build_metadata.AdditionalFiles.LineInfo = 
+
+[C:/Users/Alexander/Downloads/EcoHuella/EcoHuella.Mobile/EcoHuella.Mobile/Resources/Styles/Colors.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = EcoHuella.Mobile.Resources.Styles.Colors.xaml
 build_metadata.AdditionalFiles.TargetPath = Resources\Styles\Colors.xaml
@@ -79,7 +119,7 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
-[C:/Users/Alexander/Downloads/EcoHuella.Mobile/EcoHuella.Mobile/Resources/Styles/Styles.xaml]
+[C:/Users/Alexander/Downloads/EcoHuella/EcoHuella.Mobile/EcoHuella.Mobile/Resources/Styles/Styles.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = EcoHuella.Mobile.Resources.Styles.Styles.xaml
 build_metadata.AdditionalFiles.TargetPath = Resources\Styles\Styles.xaml

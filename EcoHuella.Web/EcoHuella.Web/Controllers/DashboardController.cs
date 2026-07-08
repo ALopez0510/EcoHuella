@@ -1,4 +1,4 @@
-﻿using EcoHuella.Web.Data;
+using EcoHuella.Web.Data;
 using Microsoft.AspNetCore.Mvc;
 using System.Linq;
 using System.Net.Http;
@@ -12,7 +12,7 @@ namespace EcoHuella.Web.Controllers
     {
         private readonly EcoHuellaDbContext _context;
 
-        private readonly string _geminiApiKey = "llave_aqui";
+        private readonly string _geminiApiKey = "AIzaSyB6KM8aC5ZOIW5NH2x1TVxdCjOXmN-rgjc";
 
         public DashboardController(EcoHuellaDbContext context)
         {
@@ -78,6 +78,22 @@ namespace EcoHuella.Web.Controllers
                 // Si C# se cae antes de llegar a Google
                 return new string[] { "El código C# falló:", ex.Message };
             }
+        }
+
+        [HttpPost]
+        public IActionResult ProcesarRecomendacion(string recomendacion, string accion)
+        {
+            // Módulo 3: El usuario marca una recomendación como completada o descartada
+            if (accion == "completar")
+            {
+                TempData["MensajeIA"] = "¡Excelente! Has marcado la recomendación como completada.";
+            }
+            else
+            {
+                TempData["MensajeIA"] = "Recomendación descartada. Se ajustarán las futuras sugerencias.";
+            }
+            
+            return RedirectToAction("Index");
         }
     }
 }

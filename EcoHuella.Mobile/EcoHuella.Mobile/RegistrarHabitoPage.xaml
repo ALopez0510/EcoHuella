@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EcoHuella.Mobile.RegistrarHabitoPage"
+             BackgroundColor="#FDF8ED">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,40,20,20" Spacing="20">
+            
+            <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                <Border StrokeShape="RoundRectangle 8" BackgroundColor="#EFECE5" Stroke="Transparent" HeightRequest="40" WidthRequest="40">
+                    <Label Text="←" FontSize="18" HorizontalOptions="Center" VerticalOptions="Center" TextColor="#333"/>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnBackClicked"/>
+                    </Border.GestureRecognizers>
+                </Border>
+                <VerticalStackLayout>
+                    <Label Text="Registrar Hábito" FontSize="20" FontAttributes="Bold" TextColor="#111" />
+                    <Label Text="Módulo 1 - Integrante 1" FontSize="12" TextColor="#757575" />
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+
+            <Label Text="Selecciona la categoría:" FontSize="14" TextColor="#555" Margin="0,10,0,0"/>
+
+            <Grid ColumnDefinitions="*,*" RowDefinitions="*,*" ColumnSpacing="15" RowSpacing="15">
+                <Border x:Name="BorderTransporte" Grid.Row="0" Grid.Column="0" StrokeShape="RoundRectangle 12" Stroke="#4CAF50" StrokeThickness="2" BackgroundColor="White" Padding="15" HeightRequest="100">
+                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
+                        <Label Text="🚗" FontSize="28" HorizontalOptions="Center"/>
+                        <Label Text="Transporte" FontSize="14" FontAttributes="Bold" TextColor="#333"/>
+                    </VerticalStackLayout>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SeleccionarCategoriaCommand}" CommandParameter="Transporte"/>
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <Border x:Name="BorderAlimentacion" Grid.Row="0" Grid.Column="1" StrokeShape="RoundRectangle 12" Stroke="#E0E0E0" StrokeThickness="1" BackgroundColor="White" Padding="15" HeightRequest="100">
+                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
+                        <Label Text="🥦" FontSize="28" HorizontalOptions="Center"/>
+                        <Label Text="Alimentación" FontSize="14" FontAttributes="Bold" TextColor="#333"/>
+                    </VerticalStackLayout>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SeleccionarCategoriaCommand}" CommandParameter="Alimentación"/>
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <Border x:Name="BorderEnergia" Grid.Row="1" Grid.Column="0" StrokeShape="RoundRectangle 12" Stroke="#E0E0E0" StrokeThickness="1" BackgroundColor="White" Padding="15" HeightRequest="100">
+                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
+                        <Label Text="⚡" FontSize="28" HorizontalOptions="Center"/>
+                        <Label Text="Energía" FontSize="14" FontAttributes="Bold" TextColor="#333"/>
+                    </VerticalStackLayout>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SeleccionarCategoriaCommand}" CommandParameter="Energía"/>
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <Border x:Name="BorderResiduos" Grid.Row="1" Grid.Column="1" StrokeShape="RoundRectangle 12" Stroke="#E0E0E0" StrokeThickness="1" BackgroundColor="White" Padding="15" HeightRequest="100">
+                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
+                        <Label Text="♻️" FontSize="28" HorizontalOptions="Center"/>
+                        <Label Text="Residuos" FontSize="14" FontAttributes="Bold" TextColor="#333"/>
+                    </VerticalStackLayout>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SeleccionarCategoriaCommand}" CommandParameter="Residuos"/>
+                    </Border.GestureRecognizers>
+                </Border>
+            </Grid>
+
+            <Border StrokeShape="RoundRectangle 15" Stroke="#4CAF50" StrokeThickness="1" BackgroundColor="#F0F7F0" Padding="20" Margin="0,10,0,0">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Detalles del hábito" FontSize="16" FontAttributes="Bold" TextColor="#333"/>
+                    
+                    <VerticalStackLayout Spacing="5" IsVisible="{Binding EsTransporte}">
+                        <Label Text="Tipo de transporte" FontSize="12" TextColor="#4CAF50" />
+                        <Border StrokeShape="RoundRectangle 8" BackgroundColor="White" Stroke="#E0E0E0" Padding="10,0">
+                            <Picker TextColor="#333" SelectedItem="{Binding Detalle}">
+                                <Picker.Items>
+                                    <x:String>Automóvil particular</x:String>
+                                    <x:String>Transporte público</x:String>
+                                    <x:String>Bicicleta</x:String>
+                                </Picker.Items>
+                            </Picker>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5" IsVisible="{Binding EsAlimentacion}">
+                        <Label Text="Tipo de dieta/comida" FontSize="12" TextColor="#4CAF50" />
+                        <Border StrokeShape="RoundRectangle 8" BackgroundColor="White" Stroke="#E0E0E0" Padding="10,0">
+                            <Picker TextColor="#333" SelectedItem="{Binding Detalle}">
+                                <Picker.Items>
+                                    <x:String>Carne de res</x:String>
+                                    <x:String>Pollo/Pescado</x:String>
+                                    <x:String>Vegetariana</x:String>
+                                </Picker.Items>
+                            </Picker>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5" IsVisible="{Binding EsEnergia}">
+                        <Label Text="Tipo de energía" FontSize="12" TextColor="#4CAF50" />
+                        <Border StrokeShape="RoundRectangle 8" BackgroundColor="White" Stroke="#E0E0E0" Padding="10,0">
+                            <Picker TextColor="#333" SelectedItem="{Binding Detalle}">
+                                <Picker.Items>
+                                    <x:String>Red Eléctrica Nacional</x:String>
+                                    <x:String>Paneles Solares</x:String>
+                                </Picker.Items>
+                            </Picker>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5" IsVisible="{Binding EsResiduos}">
+                        <Label Text="Tipo de residuo" FontSize="12" TextColor="#4CAF50" />
+                        <Border StrokeShape="RoundRectangle 8" BackgroundColor="White" Stroke="#E0E0E0" Padding="10,0">
+                            <Picker TextColor="#333" SelectedItem="{Binding Detalle}">
+                                <Picker.Items>
+                                    <x:String>Basura general</x:String>
+                                    <x:String>Reciclables</x:String>
+                                    <x:String>Compostaje</x:String>
+                                </Picker.Items>
+                            </Picker>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="{Binding UnidadTexto}" FontSize="12" TextColor="#4CAF50" />
+                        <Border StrokeShape="RoundRectangle 8" BackgroundColor="White" Stroke="#E0E0E0" Padding="10,0">
+                            <Entry Text="{Binding ValorNumericoString}" Keyboard="Numeric" TextColor="#333" BackgroundColor="Transparent"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <Button Text="{Binding TextoBotonGuardar}" 
+                            Command="{Binding GuardarCommand}"
+                            BackgroundColor="#2E7D32" 
+                            TextColor="White" 
+                            FontAttributes="Bold" 
+                            CornerRadius="8" 
+                            HeightRequest="50" 
+                            Margin="0,15,0,0" />
+
+                    <Button Text="Cancelar Edición" 
+                            Command="{Binding CancelarEdicionCommand}"
+                            IsVisible="{Binding EstaEditando}"
+                            BackgroundColor="#757575" 
+                            TextColor="White" 
+                            FontAttributes="Bold" 
+                            CornerRadius="8" 
+                            HeightRequest="40" 
+                            Margin="0,5,0,0" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Lista de Hábitos -->
+            <Label Text="Tus Hábitos Registrados" FontSize="18" FontAttributes="Bold" TextColor="#111" Margin="0,20,0,10" />
+            
+            <ActivityIndicator IsRunning="True" IsVisible="{Binding CargandoHabitos}" Color="#4CAF50" HorizontalOptions="Center" Margin="20"/>
+
+            <CollectionView ItemsSource="{Binding HabitosList}" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border StrokeShape="RoundRectangle 10" Stroke="#E0E0E0" StrokeThickness="1" BackgroundColor="White" Padding="15" Margin="0,0,0,10">
+                            <Grid ColumnDefinitions="*, Auto">
+                                <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                    <Label Text="{Binding Categoria}" FontSize="14" FontAttributes="Bold" TextColor="#2E7D32" />
+                                    <Label Text="{Binding Detalle}" FontSize="14" TextColor="#333" />
+                                    <Label Text="{Binding ValorNumerico, StringFormat='Valor: {0}'}" FontSize="12" TextColor="#757575" />
+                                    <Label Text="{Binding CO2Calculado, StringFormat='Huella: {0:F2} kg CO2'}" FontSize="12" TextColor="#C62828" FontAttributes="Bold" />
+                                </VerticalStackLayout>
+                                <HorizontalStackLayout Grid.Column="1" Spacing="10" VerticalOptions="Center">
+                                    <Button Text="✏️" Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EditarCommand}" CommandParameter="{Binding .}" BackgroundColor="#FFF9C4" TextColor="#F57F17" WidthRequest="40" HeightRequest="40" CornerRadius="20" Padding="0"/>
+                                    <Button Text="🗑️" Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EliminarCommand}" CommandParameter="{Binding Id}" BackgroundColor="#FFEBEE" TextColor="#C62828" WidthRequest="40" HeightRequest="40" CornerRadius="20" Padding="0"/>
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                <CollectionView.EmptyView>
+                    <Label Text="No tienes hábitos registrados aún." TextColor="#757575" HorizontalOptions="Center" Margin="20" />
+                </CollectionView.EmptyView>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

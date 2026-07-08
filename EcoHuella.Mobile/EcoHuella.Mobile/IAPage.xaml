@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EcoHuella.Mobile.IAPage"
+             BackgroundColor="#FDF8ED">
+
+    <Grid RowDefinitions="Auto, *">
+        <!-- Header & Toggle -->
+        <VerticalStackLayout Grid.Row="0" Spacing="15" Padding="20,40,20,10">
+            <Grid ColumnDefinitions="Auto,*" Margin="0,0,0,10">
+                <Border StrokeShape="RoundRectangle 8" BackgroundColor="#EFECE5" Stroke="Transparent" HeightRequest="40" WidthRequest="40">
+                    <Label Text="←" FontSize="18" HorizontalOptions="Center" VerticalOptions="Center" TextColor="#333"/>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnBackClicked"/>
+                    </Border.GestureRecognizers>
+                </Border>
+                <VerticalStackLayout Grid.Column="1" Margin="15,0,0,0" VerticalOptions="Center">
+                    <Label x:Name="HeaderTitle" Text="Recomendaciones IA" FontSize="20" FontAttributes="Bold" TextColor="#2E7D32" />
+                    <Label x:Name="HeaderSubtitle" Text="Gemini API - Módulo 3" FontSize="12" TextColor="#757575" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Toggle Buttons -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button x:Name="TabRetos" Text="Retos" BackgroundColor="#2E7D32" TextColor="White" CornerRadius="10" Clicked="OnTabRetosClicked"/>
+                <Button x:Name="TabChat" Text="Chat" BackgroundColor="#EFECE5" TextColor="#333" CornerRadius="10" Clicked="OnTabChatClicked"/>
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- Retos View -->
+        <Grid x:Name="RetosView" Grid.Row="1" IsVisible="True" Padding="20,0">
+            <ScrollView>
+                <VerticalStackLayout Spacing="20">
+                    
+                    <Border BackgroundColor="#2E7D32" Stroke="Transparent" StrokeShape="RoundRectangle 12" Padding="20">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="🤖 Análisis personalizado" FontAttributes="Bold" TextColor="White" FontSize="16"/>
+                            <Label Text="Basado en tus datos, tus principales áreas de mejora son transporte y energía." TextColor="White" FontSize="13"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Label Text="RETOS SUGERIDOS" FontSize="13" FontAttributes="Bold" TextColor="#757575"/>
+
+                    <ActivityIndicator x:Name="CargandoRetos" IsRunning="False" IsVisible="False" Color="#2E7D32"/>
+                    
+                    <VerticalStackLayout x:Name="RetosContainer" Spacing="15">
+                        <!-- Retos will be populated dynamically or static for now if Gemini is not ready -->
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+
+        <!-- Chat View -->
+        <Grid x:Name="ChatView" Grid.Row="1" IsVisible="False" RowDefinitions="*, Auto" Padding="15">
+            <ScrollView x:Name="ChatScrollView">
+                <VerticalStackLayout x:Name="ChatContainer" Spacing="15">
+                    <!-- Messages will be added here -->
+                    <Grid ColumnDefinitions="Auto, *" Margin="0,0,40,0">
+                        <Border BackgroundColor="#E8F5E9" Stroke="Transparent" StrokeShape="RoundRectangle 15" Padding="15">
+                            <Label Text="Hola 👋 Soy EcoBot. ¿En qué puedo ayudarte a reducir tu huella hoy?" TextColor="#333" FontSize="14"/>
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <!-- Chat Input -->
+            <Grid Grid.Row="1" ColumnDefinitions="*, Auto" ColumnSpacing="10" Margin="0,10,0,10">
+                <Border StrokeShape="RoundRectangle 25" Stroke="#CCC" BackgroundColor="White" Padding="15,0">
+                    <Entry x:Name="ChatInput" Placeholder="Escribe un mensaje..." TextColor="#333" PlaceholderColor="#999" VerticalOptions="Center" BackgroundColor="Transparent"/>
+                </Border>
+                <Button Grid.Column="1" Text="➤" BackgroundColor="#2E7D32" TextColor="White" CornerRadius="25" WidthRequest="50" HeightRequest="50" Clicked="OnSendChatClicked"/>
+            </Grid>
+        </Grid>
+
+    </Grid>
+</ContentPage>

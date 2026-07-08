@@ -1,4 +1,4 @@
-﻿namespace EcoHuella.Mobile
+namespace EcoHuella.Mobile
 {
     public partial class MainPage : ContentPage
     {
@@ -7,9 +7,9 @@
             InitializeComponent();
         }
 
-        private void OnLoginClicked(object sender, EventArgs e)
+        private async void OnLoginClicked(object sender, EventArgs e)
         {
-            Application.Current.MainPage = new DashboardPage();
+            await Shell.Current.GoToAsync($"//{nameof(DashboardPage)}");
         }
     }
 }

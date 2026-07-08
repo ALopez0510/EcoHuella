@@ -1,4 +1,4 @@
-﻿@{
+@{
     ViewData["Title"] = "Dashboard Inteligente";
 }
 
@@ -30,6 +30,11 @@
                 <div class="card-header bg-white border-0 pt-4 pb-0">
                     <h5 class="fw-bold" style="color: #2e7d32;">✨ Recomendaciones IA (Gemini)</h5>
                     <p class="text-muted small">Basado en tu contexto ecuatoriano y consumo actual.</p>
+                    
+                    @if (TempData["MensajeIA"] != null)
+                    {
+                        <div class="alert alert-success py-2 mt-2 mb-0">@TempData["MensajeIA"]</div>
+                    }
                 </div>
                 <div class="card-body">
                     <ul class="list-group list-group-flush">
@@ -37,7 +42,18 @@
                         {
                             <li class="list-group-item d-flex justify-content-between align-items-center py-3">
                                 <span>@rec</span>
-                                <button class="btn btn-sm btn-outline-success rounded-pill ms-3">Aceptar Reto</button>
+                                <div class="d-flex">
+                                    <form asp-action="ProcesarRecomendacion" method="post" class="me-1">
+                                        <input type="hidden" name="recomendacion" value="@rec" />
+                                        <input type="hidden" name="accion" value="completar" />
+                                        <button type="submit" class="btn btn-sm btn-outline-success rounded-pill" title="Completar">✔️</button>
+                                    </form>
+                                    <form asp-action="ProcesarRecomendacion" method="post">
+                                        <input type="hidden" name="recomendacion" value="@rec" />
+                                        <input type="hidden" name="accion" value="descartar" />
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary rounded-pill" title="Descartar">❌</button>
+                                    </form>
+                                </div>
                             </li>
                         }
                     </ul>
